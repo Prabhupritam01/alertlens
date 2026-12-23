@@ -1,0 +1,53 @@
+# AlertLens
+A small MERN app that groups repeated alerts and shows which ones are mostly noise.
+
+## Features
+- Repeated alerts are grouped into one open incident
+- Acknowledge and resolve incidents
+- Noisy alert report with simple advice
+- Input validation and error handling
+
+## Technologies
+MongoDB, Express, React, Node.js, Mongoose, Vite
+
+## Architecture
+Alert script and React app -> Express REST API -> MongoDB
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | /api/alerts | Receive a `fire` or `clear` alert |
+| GET | /api/incidents | List open incidents |
+| PATCH | /api/incidents/:id/acknowledge or resolve | Update an incident |
+| GET | /api/noise | Noise report |
+
+## Setup and run
+Needs Node 22.9 or newer, and MongoDB (local or Atlas).
+
+    cd server && npm install && cp .env.example .env   # set MONGO_URI
+    npm start
+    # second terminal
+    cd client && npm install && npm run dev
+    # third terminal
+    cd server && npm run send
+
+Open http://localhost:5173. Tests: `cd server && npm test`
+
+## Testing
+Unit tests cover validation and the noise rule. API and database flows: add your manual test results here.
+
+## Known limitations
+- No login or API key, so run it locally only
+- Page refreshes every 3 seconds instead of live updates
+- Noise rule is a fixed threshold and ignores time of day
+- Lists are not paginated
+
+## Screenshots
+![Problems right now](screenshots/problems.png)
+
+![Noisy alerts](screenshots/noisy.png)
+
+## AI development experience
+Describe the AI tools you used, including how this project was first generated.
+
+### Code0 tasks (3 to 5)
+For each: what you asked, what you checked yourself, and the outcome.

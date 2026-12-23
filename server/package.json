@@ -1,0 +1,11 @@
+{
+  "name": "alertlens-server",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "send": "node scripts/send-alerts.js",
+    "test": "node --test"
+  },
+  "dependencies": { "express": "^5.1.0", "mongoose": "^8.9.0" }
+}
