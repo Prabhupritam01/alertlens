@@ -21,12 +21,19 @@ async function fire(key) {
 
 // A cleared alert closes the incident. If nobody touched it, it cleared itself.
 async function clear(key) {
-  const incident = await Incident.findOne({ ...key, open: true });
-  if (!incident) return null;
-  incident.resolvedBy = incident.status === 'new' ? 'auto' : 'person';
-  incident.status = 'resolved';
-  incident.open = false;
-  return incident.save();
+  return Incident.findOneAndUpdate(
+    { ...key, open: true },
+    [
+      {
+        $set: {
+          resolvedBy: { $cond: [{ $eq: ['$status', 'new'] }, 'auto', 'person'] },
+          status: 'resolved',
+          open: false,
+        },
+      },
+    ],
+    { new: true },
+  );
 }
 
 app.post('/api/alerts', async (req, res) => {

@@ -50,4 +50,6 @@ Unit tests cover validation and the noise rule. API and database flows: add your
 Describe the AI tools you used, including how this project was first generated.
 
 ### Code0 tasks (3 to 5)
-For each: what you asked, what you checked yourself, and the outcome.
+1. **Understanding the API.** I asked Code0 to explain `app.js` and compared its answer with the code. One claim about simultaneous `clear` alerts was wrong, because `clear()` read and saved in separate steps. Outcome: I identified a race condition.
+
+2. **Fixing the race condition.** I asked Code0 to make `clear()` atomic, and it used `findOneAndUpdate`. Its unit tests did not cover `clear()`, so I restarted the server and sent two simultaneous requests. Outcome: one returned 201 and the other 404.
