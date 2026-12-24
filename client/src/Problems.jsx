@@ -4,7 +4,7 @@ export default function Problems({ rows, onAct }) {
     <article key={p._id}>
       <div>
         <h2>{p.rule}</h2>
-        <p>{p.service}: seen {p.count} times, {p.status === 'new' ? 'new' : 'someone is on it'}</p>
+        <p>{p.service}: seen {p.count} {p.count === 1 ? 'time' : 'times'}, {p.status === 'new' ? 'new' : 'someone is on it'}</p>
       </div>
       {p.status === 'new'
         ? <button onClick={() => onAct(p._id, 'acknowledge')}>I’m looking at it</button>
